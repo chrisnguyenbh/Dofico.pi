@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>DOFICO - Cơ khí xe máy thực hành</title>
+  <script src="https://sdk.minepi.com/pi-sdk.js"></script>
+  <style>
+    body {
+      font-family: Arial;
+      max-width: 800px;
+      margin: auto;
+      padding: 20px;
+      line-height: 1.6;
+    }
+    h1 {
+      color: #6c2bd9;
+    }
+    .btn {
+      background: #6c2bd9;
+      color: white;
+      padding: 10px 15px;
+      text-decoration: none;
+      border-radius: 5px;
+      display: inline-block;
+      margin: 5px 0;
+    }
+    .locked {
+      background: #ccc;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>DOFICO</h1>
+<p><b>Hiểu để làm – Làm để giỏi.</b></p>
+
+<button class="btn" onclick="login()">Login with Pi</button>
+
+<hr>
+
+<h2>Bài miễn phí</h2>
+<h3>Nguyên lý nồi trước – nồi sau</h3>
+<p>Nồi trước dùng lực ly tâm để thay đổi tỉ số truyền. 
+Nồi sau truyền lực qua bố 3 càng khi đủ tốc độ quay.</p>
+
+<hr>
+
+<h2>Bài nâng cao (0.2 Pi)</h2>
+<button class="btn locked">Mở khóa (coming soon)</button>
+
+<script>
+  Pi.init({ version: "2.0" });
+
+  async function login() {
+    try {
+      const scopes = ['username'];
+      const auth = await Pi.authenticate(scopes);
+      alert("Xin chào " + auth.user.username);
+    } catch (err) {
+      console.error(err);
+    }
+  }
+</script>
+
+</body>
+</html>
